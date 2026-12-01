@@ -30,7 +30,7 @@ void Game::Reset()
 		brick.x_position = 5 + i * 15;
 		brick.y_position = 5;
 		brick.doubleThick = true;
-		brick.color = ConsoleColor::DarkGreen;
+		brick.color = ConsoleColor::DarkCyan;
 
 		bricks.push_back(brick);
 	}
@@ -82,20 +82,28 @@ void Game::Render() const
 		brick.Draw();
 	}
 
+	Console::Lock(false);
 }
 
 void Game::CheckCollision()
 {
 	// TODO #4 - Update collision to check all bricks
-	for (Box& brick : bricks)
+	for (int i = 0; i < static_cast<int>(bricks.size()); i++)
 	{
-		if (brick.Contains(ball.x_position + ball.x_velocity,
-			ball.y_position + ball.y_velocity))
+		Box& brick = bricks[i];
+
+		if (ball.moving &&
+			brick.Contains(ball.x_position + ball.x_velocity,
+				ball.y_position + ball.y_velocity))
 		{
 			brick.color = ConsoleColor(brick.color - 1);
 			ball.y_velocity *= -1;
 
 			// TODO #5 - If the ball hits the same brick 3 times (color == black), remove it from the vector
+			if (brick.color == ConsoleColor::Black)
+			{
+				bricks.erase(bricks.begin() + i);
+			}
 
 			break;
 		}

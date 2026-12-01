@@ -151,11 +151,6 @@ void Game::CheckCollision()
 		ball.y_velocity *= -1;
 	}
 
-	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
-	{
-		ball.y_velocity *= -1;
-	}
-
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
 	if (!won && ball.y_position >= WINDOW_HEIGHT - 1)
 	{

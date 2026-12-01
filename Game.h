@@ -12,6 +12,7 @@ class Game
 	std::vector<Box> bricks;
 
 	bool won = false;
+	bool lost = false;
 
 public:
 	Game();
